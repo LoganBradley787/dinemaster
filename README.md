@@ -65,6 +65,8 @@ uv run python demo/make_demo.py
 DINEMASTER_CONFIG=demo/config.toml uv run python -m dinemaster
 ```
 
+In PowerShell on Windows, use this as the last command: `$env:DINEMASTER_CONFIG = "demo/config.toml"; uv run python -m dinemaster`
+
 A browser tab opens at `http://localhost:8160`. It shows a semester of demo data. To stop the app, press `Ctrl+C` in the terminal.
 
 ## Use your own data
