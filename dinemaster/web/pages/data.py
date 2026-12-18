@@ -89,7 +89,7 @@ def _fetched(lines: list[str]) -> list[str]:
 
 def _when(at: datetime) -> str:
     """A time, with the day when it is not today: "3:04 PM", "3:04 PM on Oct 18"."""
-    clock = f"{at:%-I:%M %p}"
+    clock = f"{at.hour % 12 or 12}:{at:%M %p}"
     return clock if at.date() == datetime.now().date() else f"{clock} on {fmt.day(at)}"
 
 

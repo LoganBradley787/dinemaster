@@ -506,7 +506,7 @@ def test_after_a_restart_the_record_says_what_came_down_and_when(site):
         "lines": ["Block 160 Meals: Sep 11 to Sep 14", "Dining Dollars: nothing in this range"],
     })  # fmt: skip
     text = plain(site.client().get("/data").text)
-    assert f"The fetch finished at {yesterday:%-I:%M %p} on {yesterday:%b} {yesterday.day}." in text
+    assert f"The fetch finished at {yesterday.hour % 12 or 12}:{yesterday:%M %p} on {yesterday:%b} {yesterday.day}." in text
     assert "Downloaded Block 160 Meals: Sep 11 to Sep 14." in text and "nothing new to download" not in text
     assert not list((site.root / "data").glob("*.part"))
 
