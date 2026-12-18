@@ -202,7 +202,8 @@ def main() -> None:
                 ("Reading day", end - timedelta(days=10), end - timedelta(days=10)),
                 ("Final exams", end - timedelta(days=8), end),
             ]
-        )
+        ),
+        newline="",
     )
     (HERE / "config.toml").write_text(
         CONFIG.format(
@@ -213,7 +214,8 @@ def main() -> None:
             away_end=today + timedelta(days=56),
             prev_start=prev_start,
             prev_end=prev_end,
-        )
+        ),
+        encoding="utf-8",
     )
     print(f"Demo semester {start} to {end} written to {HERE}")
     print("Run it with:  DINEMASTER_CONFIG=demo/config.toml uv run python -m dinemaster")
