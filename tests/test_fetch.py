@@ -130,6 +130,14 @@ def test_allow_certificate_writes_only_the_auto_select_setting(tmp_path):
     assert not fetch.allow_certificate(tmp_path, ("[*.]example.edu",))  # already there: the file is left alone
 
 
+def test_allow_certificate_keeps_text_that_is_not_ascii(tmp_path):
+    prefs = tmp_path / "Default" / "Preferences"
+    prefs.parent.mkdir()
+    prefs.write_text(json.dumps({"profile": {"name": "Jos\u00e9"}}, ensure_ascii=False), encoding="utf-8")  # as Chrome writes it
+    assert fetch.allow_certificate(tmp_path, ("[*.]example.edu",))
+    assert json.loads(prefs.read_text(encoding="utf-8"))["profile"]["name"] == "Jos\u00e9"
+
+
 def test_allow_certificate_starts_a_new_profile_and_leaves_a_broken_file(tmp_path):
     assert not fetch.allow_certificate(tmp_path, ())
     assert fetch.allow_certificate(tmp_path, ("[*.]example.edu",))

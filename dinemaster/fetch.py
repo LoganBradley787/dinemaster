@@ -86,7 +86,7 @@ def allow_certificate(profile: Path, sites: tuple[str, ...]) -> bool:
         return False
     path = profile / "Default" / "Preferences"
     try:
-        prefs = json.loads(path.read_text()) if path.exists() else {}
+        prefs = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
     except (OSError, ValueError):
         return False  # a file Chrome cannot read either; leave it to Chrome
     exceptions = prefs.setdefault("profile", {}).setdefault("content_settings", {}).setdefault("exceptions", {})
@@ -96,7 +96,7 @@ def allow_certificate(profile: Path, sites: tuple[str, ...]) -> bool:
         return False
     auto.update(wanted)
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(prefs))
+    path.write_text(json.dumps(prefs), encoding="utf-8")
     return True
 
 
