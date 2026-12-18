@@ -153,7 +153,7 @@ def test_calendar_files_become_away_periods_and_markers(site):
     lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//test//EN"]
     for title, start, end in [("Fall break", "20261010", "20261014"), ("Final exams", "20261210", "20261219")]:
         lines += ["BEGIN:VEVENT", f"UID:{title}@test", f"SUMMARY:{title}", f"DTSTART;VALUE=DATE:{start}", f"DTEND;VALUE=DATE:{end}", "END:VEVENT"]
-    (folder / "school.ics").write_text("\r\n".join([*lines, "END:VCALENDAR", ""]))
+    (folder / "school.ics").write_text("\r\n".join([*lines, "END:VCALENDAR", ""]), newline="")
     cache = CalendarCache()
     ctx = load_context(site.config_path, today=AS_OF, calendar_cache=cache)
     assert [p.name for p in ctx.cfg.away_periods] == ["Thanksgiving recess", "Fall break"]

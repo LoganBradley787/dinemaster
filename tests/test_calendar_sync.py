@@ -53,7 +53,7 @@ def make_cfg(tmp_path, urls=(), away_periods=(THANKSGIVING,), **calendar_overrid
 def write_ics(tmp_path, name, *events):
     folder = tmp_path / "calendar"
     folder.mkdir(exist_ok=True)
-    (folder / name).write_text(ics(*events))
+    (folder / name).write_text(ics(*events), newline="")
 
 
 def spans(items):
